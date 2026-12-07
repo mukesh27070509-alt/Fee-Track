@@ -39,6 +39,16 @@ jobs:
           git checkout -- lib pubspec.yaml || true
           cp android_overrides/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
 
+          # Some plugins (e.g. permission_handler_android) need a newer compileSdk
+          # than the Flutter template sets. Compiling against a newer SDK is backward compatible.
+          for f in android/app/build.gradle.kts android/app/build.gradle; do
+            if [ -f "$f" ]; then
+              sed -i -E 's/compileSdk(Version)?( *= *| +)flutter\.compileSdkVersion/compileSdk = 37/' "$f"
+            fi
+          done
+          printf '\nandroid.suppressUnsupportedCompileSdk=37\n' >> android/gradle.properties
+          grep -n "compileSdk" android/app/build.gradle* || true
+
       # Optional: add a repository secret named DEBUG_KEYSTORE_BASE64 to sign
       # every build with the same key (lets new builds install over old ones).
       - name: Use stable signing key (optional)
