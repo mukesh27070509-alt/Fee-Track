@@ -38,6 +38,7 @@ jobs:
           flutter create . --platforms=android --project-name fees_registration --org com.feesregistration
           git checkout -- lib pubspec.yaml || true
           cp android_overrides/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+          cp -r android_overrides/res/. android/app/src/main/res/
 
           # Some plugins (e.g. permission_handler_android) need a newer compileSdk
           # than the Flutter template sets. Compiling against a newer SDK is backward compatible.
@@ -67,14 +68,14 @@ jobs:
         run: |
           mkdir -p dist
           flutter build apk --release
-          cp build/app/outputs/flutter-apk/app-release.apk dist/fee-register-universal.apk
+          cp build/app/outputs/flutter-apk/app-release.apk dist/fee-track-universal.apk
           flutter build apk --release --split-per-abi
           for f in build/app/outputs/flutter-apk/app-*-release.apk; do
-            cp "$f" "dist/fee-register-$(basename "$f" | sed 's/^app-//; s/-release//')"
+            cp "$f" "dist/fee-track-$(basename "$f" | sed 's/^app-//; s/-release//')"
           done
 
       - uses: actions/upload-artifact@v4
         with:
-          name: fee-register-apk
+          name: fee-track-apk
           path: dist/*.apk
           if-no-files-found: error
