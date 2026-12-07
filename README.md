@@ -1,13 +1,13 @@
-# Fee Register (Flutter)
+# Fee-Track (Flutter)
 
 Offline student fee tracker. Sections: **Create**, **Manage**, **Paid/Unpaid Status**, **Settings**.
 
 ## Build with GitHub Actions
 1. Create a GitHub repository and push this whole folder (including the hidden `.github` folder).
 2. Open the **Actions** tab -> **Build Android APK** -> it runs on every push (or press **Run workflow**).
-3. When it finishes, open the run and download the **fee-register-apk** artifact.
-   - `fee-register-universal.apk` works on every phone.
-   - `fee-register-arm64-v8a.apk` is smaller and fits most modern phones.
+3. When it finishes, open the run and download the **fee-track-apk** artifact.
+   - `fee-track-universal.apk` works on every phone.
+   - `fee-track-arm64-v8a.apk` is smaller and fits most modern phones.
 
 ## First launch
 The app asks for "All files access" so it can keep its database at

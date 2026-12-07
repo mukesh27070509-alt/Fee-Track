@@ -52,7 +52,7 @@ class _StorageSetupPageState extends State<StorageSetupPage> {
                   ),
                   const SizedBox(height: 12),
                   Text(
-                    'Fee Register stores its database in Documents/FeesRegistration on your phone. '
+                    'Fee-Track stores its database in Documents/FeesRegistration on your phone. '
                     'It is easy to back up and survives re-installing the app. '
                     'Android needs your permission ("All files access") to allow this.',
                     textAlign: TextAlign.center,

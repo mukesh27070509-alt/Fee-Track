@@ -130,7 +130,7 @@ class _FeesAppState extends State<FeesApp> {
     return ListenableBuilder(
       listenable: _settings,
       builder: (context, _) => MaterialApp(
-        title: 'Fee Register',
+        title: 'Fee-Track',
         debugShowCheckedModeBanner: false,
         themeMode: _settings.themeMode,
         theme: _theme(Brightness.light),
@@ -159,7 +159,7 @@ class _Splash extends StatelessWidget {
             children: [
               Icon(Icons.account_balance_wallet_rounded, size: 72, color: cs.primary),
               const SizedBox(height: 16),
-              Text('Fee Register', style: Theme.of(context).textTheme.headlineSmall),
+              Text('Fee-Track', style: Theme.of(context).textTheme.headlineSmall),
               const SizedBox(height: 24),
               const SizedBox(width: 26, height: 26, child: CircularProgressIndicator(strokeWidth: 3)),
             ],

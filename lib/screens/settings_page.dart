@@ -202,7 +202,7 @@ class _SettingsPageState extends State<SettingsPage> with AutomaticKeepAliveClie
                 title: 'About',
                 icon: Icons.info_outline_rounded,
                 child: Text(
-                  'Fee Register 1.0.0\n${store.all.length} ${store.all.length == 1 ? 'student' : 'students'} stored',
+                  'Fee-Track 1.0.0\n${store.all.length} ${store.all.length == 1 ? 'student' : 'students'} stored',
                   style: tt.bodyMedium?.copyWith(color: cs.onSurfaceVariant),
                 ),
               ),
