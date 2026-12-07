@@ -1,0 +1,70 @@
+name: Build Android APK
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      # The repo only holds lib/, pubspec.yaml and the manifest. The Android
+      # project (Gradle files etc.) is generated here so it always matches the
+      # Flutter version used by the runner.
+      - name: Generate Android project
+        run: |
+          flutter create . --platforms=android --project-name fees_registration --org com.feesregistration
+          git checkout -- lib pubspec.yaml || true
+          cp android_overrides/AndroidManifest.xml android/app/src/main/AndroidManifest.xml
+
+      # Optional: add a repository secret named DEBUG_KEYSTORE_BASE64 to sign
+      # every build with the same key (lets new builds install over old ones).
+      - name: Use stable signing key (optional)
+        env:
+          DEBUG_KEYSTORE_BASE64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
+        run: |
+          if [ -n "$DEBUG_KEYSTORE_BASE64" ]; then
+            mkdir -p ~/.android
+            echo "$DEBUG_KEYSTORE_BASE64" | base64 -d > ~/.android/debug.keystore
+          fi
+
+      - name: Get packages
+        run: flutter pub get
+
+      - name: Build release APKs
+        run: |
+          mkdir -p dist
+          flutter build apk --release
+          cp build/app/outputs/flutter-apk/app-release.apk dist/fee-register-universal.apk
+          flutter build apk --release --split-per-abi
+          for f in build/app/outputs/flutter-apk/app-*-release.apk; do
+            cp "$f" "dist/fee-register-$(basename "$f" | sed 's/^app-//; s/-release//')"
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: fee-register-apk
+          path: dist/*.apk
+          if-no-files-found: error
